@@ -20,15 +20,17 @@ attemptValue = Math.round((Math.max(n,m) - Math.min(n,m)) * 0.3);
 console.log(attemptValue);
 const randomNumber = Math.floor(Math.random() * (Math.max(n,m) - Math.min(n,m) + 1))+(Math.min(n,m));
 console.log(randomNumber);
-inputArr.push(inputNum('Угадайте число от ' + Math.min(n,m) + ' до ' + Math.max(n,m) + ', введите свой вариант'));
+attemptValue = Math.round((Math.max(n,m) - Math.min(n,m)) * 0.3);
+attemptValue = Math.round((Math.max(n,m) - Math.min(n,m)) * 0.3);
+inputArr.push(inputNum('Угадайте число от ' + Math.min(n,m) + ' до ' + Math.max(n,m) + ', введите свой вариант. Количество попыток:' + attemptValue));
 console.log(inputArr);
 while((inputArr[inputArr.length - 1] != randomNumber) && (inputArr[inputArr.length - 1] != 'end') && (attemptValue != inputArr.length)) {
     while (inputArr[inputArr.length - 1] == inputArr[inputArr.length - 2])  {
         inputArr.pop();
         inputArr.push(inputNum('Это число уже вводили, попытка не считается, введите новое'));
     }
-    if (randomNumber > inputArr[inputArr.length - 1]) inputArr.push(inputNum('Меньше, введите другой вариант'));
-    if (randomNumber < inputArr[inputArr.length - 1]) inputArr.push(inputNum('Больше, введите другой вариант'));
+    if (randomNumber > inputArr[inputArr.length - 1]) inputArr.push(inputNum('Ваше число меньше, введите другой вариант. Попыток осталось: ' + (attemptValue - inputArr.length)));
+    if (randomNumber < inputArr[inputArr.length - 1]) inputArr.push(inputNum('Ваше число больше, введите другой вариант. Попыток осталось: ' + (attemptValue - inputArr.length)));
 }
 if (randomNumber === inputArr[inputArr.length - 1]) alert('УГАДАЛИ');
 if (attemptValue == inputArr.length) alert('ПРОИГРАЛ');
